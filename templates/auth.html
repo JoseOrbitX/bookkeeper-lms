@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="form-section">
+        <div class="form-header">
+            <div class="form-toggle">
+                <button type="button" class="toggle-btn active" data-form="login">Login</button>
+                <button type="button" class="toggle-btn" data-form="signup">Sign Up</button>
+            </div>
+        </div>
+        
+        <!-- Login Form -->
+        <div id="login-form" class="form-wrapper active">
+            <h2>Login to Your Account</h2>
+            <form method="POST" action="">
+                {{ login_form.hidden_tag() }}
+                <div class="form-group">
+                    {{ login_form.username.label(class="form-label") }}
+                    {{ login_form.username(class="form-control", placeholder="Username or Email") }}
+                    {% if login_form.username.errors %}
+                        <div class="error">
+                            {% for error in login_form.username.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ login_form.password.label(class="form-label") }}
+                    {{ login_form.password(class="form-control", placeholder="Password") }}
+                    {% if login_form.password.errors %}
+                        <div class="error">
+                            {% for error in login_form.password.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ login_form.submit(class="btn-primary") }}
+                </div>
+            </form>
+        </div>
+        
+        <!-- Signup Form -->
+        <div id="signup-form" class="form-wrapper">
+            <h2>Create Your Account</h2>
+            <form method="POST" action="">
+                {{ signup_form.hidden_tag() }}
+                <div class="form-group">
+                    {{ signup_form.username.label(class="form-label") }}
+                    {{ signup_form.username(class="form-control", placeholder="Username") }}
+                    {% if signup_form.username.errors %}
+                        <div class="error">
+                            {% for error in signup_form.username.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ signup_form.email.label(class="form-label") }}
+                    {{ signup_form.email(class="form-control", placeholder="Email") }}
+                    {% if signup_form.email.errors %}
+                        <div class="error">
+                            {% for error in signup_form.email.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ signup_form.password.label(class="form-label") }}
+                    {{ signup_form.password(class="form-control", placeholder="Password") }}
+                    {% if signup_form.password.errors %}
+                        <div class="error">
+                            {% for error in signup_form.password.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ signup_form.confirm_password.label(class="form-label") }}
+                    {{ signup_form.confirm_password(class="form-control", placeholder="Confirm Password") }}
+                    {% if signup_form.confirm_password.errors %}
+                        <div class="error">
+                            {% for error in signup_form.confirm_password.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ signup_form.submit(class="btn-primary") }}
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="image-section">
+        <div class="image-content">
+            <h2>Welcome to Digital Library</h2>
+            <p>Discover, borrow, and explore thousands of books with our digital library system.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
